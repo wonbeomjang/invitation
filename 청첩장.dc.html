@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@200;300;400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400;1,500&family=Parisienne&display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; padding: 0; background: #E9E5E2; }
+  * { box-sizing: border-box; -webkit-font-smoothing: antialiased; }
+  @keyframes nice-fade-up { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes nice-fade { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes nice-toast { 0% { opacity: 0; transform: transl(-50%, 12px); } 12% { opacity: 1; transform: translate(-50%, 0); } 88% { opacity: 1; transform: translate(-50%, 0); } 100% { opacity: 0; transform: translate(-50%, 12px); } }
+  image-slot { display: block; width: 100%; height: 100%; }
+  .nice-ar32 { aspect-ratio: 3 / 2; }
+  .nice-ar23 { aspect-ratio: 2 / 3; }
+</style>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+</helmet>
+<div style="min-height: 100vh; background: #E9E5E2; display: flex; justify-content: center; padding: 30px 14px 46px;">
+  <div style="width: 100%; max-width: 430px;">
+
+    <!-- THEME NAME -->
+    <div style="text-align: center; padding: 12px 0 30px; animation: nice-fade 1.2s ease both;">
+      <div style="font-family: 'Gothic A1', sans-serif; font-weight: 300; font-size: 30px; letter-spacing: 1px; color: #4A4642;">니스</div>
+      <div style="font-family: 'Gothic A1', sans-serif; font-weight: 400; font-size: 12px; letter-spacing: 7px; color: #B0AAA4; margin-top: 7px; padding-left: 7px;">NICE</div>
+    </div>
+
+    <!-- WHITE SHEET -->
+    <div style="background: #FFFFFF; border-radius: 30px; box-shadow: 0 24px 60px -28px rgba(74,70,66,0.28); overflow: hidden;">
+
+      <!-- COVER -->
+      <div style="padding: 42px 26px 46px;">
+        <div style="display: flex; align-items: center; justify-content: center; gap: 14px; animation: nice-fade-up 1s ease 0.1s both;">
+          <div style="font-family: 'Gothic A1', sans-serif; font-weight: 300; font-size: 16px; letter-spacing: 0.5px; color: #5C5854;"><span style="color: #B0AAA4; margin-right: 6px;">신랑</span>장원범</div>
+          <div style="font-family: 'Parisienne', cursive; font-size: 23px; color: #C28A86; transform: translateY(-2px);">and</div>
+          <div style="font-family: 'Gothic A1', sans-serif; font-weight: 300; font-size: 16px; letter-spacing: 0.5px; color: #5C5854;"><span style="color: #B0AAA4; margin-right: 6px;">신부</span>정인경</div>
+        </div>
+
+        <div class="nice-ar32" style="margin-top: 26px; width: 100%; border-radius: 16px; overflow: hidden; box-shadow: 0 18px 40px -24px rgba(74,70,66,0.45); animation: nice-fade-up 1s ease 0.25s both;">
+          <x-import component-from-global-scope="image-slot" from="./image-slot.js" id="nice-hero" shape="rect" fit="cover" placeholder="대표 사진 · 가로" hint-size="100%,100%" style="width: 100%; height: 100%;"></x-import>
+        </div>
+
+        <div style="margin-top: 28px; text-align: center; animation: nice-fade-up 1s ease 0.4s both;">
+          <div style="font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: 26px; letter-spacing: 2px; color: #4A4642;">2026. 10. 18</div>
+          <div style="display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 11px;">
+            <span style="width: 22px; height: 1px; background: #D8D2CC;"></span>
+            <span style="font-family: 'Gothic A1', sans-serif; font-weight: 300; font-size: 14px; letter-spacing: 1px; color: #8A847E; white-space: nowrap;">일요일 오후 12시 10분</span>
+            <span style="width: 22px; height: 1px; background: #D8D2CC;"></span>
+          </div>
+          <div style="font-family: 'Gothic A1', sans-serif; font-weight: 300; font-size: 14px; letter-spacing: 1px; color: #8A847E; margin-top: 12px;">세인트그레이스홀</div>
+        </div>
+      </div>
+
+      <div style="height: 1px; background: #F0ECE8; margin: 0 26px;"></div>
+
+      <!-- GREETING -->
+      <div style="padding: 60px 30px 58px; text-align: center;">
+        <div style="font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 16px; letter-spacing: 1px; color: #C28A86;">Invitation</div>
+        <div style="font-family: 'Gothic A1', sans-serif; font-weight: 400; font-size: 13px; letter-spacing: 4px; color: #A39E9A; margin-top: 9px;">소중한 분들을 초대합니다</div>
+
+        <p style="font-family: 'Gothic A1', sans-serif; font-weight: 300; font-size: 15px; line-height: 2.15; letter-spacing: 0.2px; color: #6B6661; margin: 34px 0 0; text-wrap: pretty;">
+          서로 마주보며 다져온 사랑을<br>
+          이제 함께 한 곳을 바라보며<br>
+          걸어갈 수 있는 큰 사랑으로 키우고자 합니다.<br><br>
+          저희 두 사람이 사랑의 이름으로<br>
+          지켜나갈 수 있도록<br>
+          오셔서 따뜻한 축복을 더해 주세요.
+        </p>
+      </div>
+
+      <div style="height: 1px; background: #F0ECE8; margin: 0 26px;"></div>
+
+      <!-- PARENTS -->
+      <div style="padding: 56px 30px 58px;">
+        <div style="display: flex; flex-direction: column; gap: 22px;">
+          <div style="display: flex; align-items: baseline; justify-content: center; gap: 10px; flex-wrap: wrap; font-family: 'Gothic A1', sans-serif;">
+            <span style="font-weight: 300; font-size: 15px; color: #6B6661;">장광용</span>
+            <span style="color: #C9C3BD; font-size: 12px;">·</span>
+            <span style="font-weight: 300; font-size: 15px; color: #6B6661;">하지숙</span>
+            <span style="font-weight: 300; font-size: 13px; color: #A39E9A; margin: 0 4px 0 -10px;">의 아들</span>
+            <span style="font-weight: 500; font-size: 16px; color: #4A4642; letter-spacing: 1px;">장원범</span>
+          </div>
+          <div style="display: flex; align-items: baseline; justify-content: center; gap: 10px; flex-wrap: wrap; font-family: 'Gothic A1', sans-serif;">
+            <span style="font-weight: 300; font-size: 15px; color: #6B6661;">정지호</span>
+            <span style="color: #C9C3BD; font-size: 12px;">·</span>
+            <span style="font-weight: 300; font-size: 15px; color: #6B6661;">김미영</span>
+            <span style="font-weight: 300; font-size: 13px; color: #A39E9A; margin: 0 4px 0 -10px;">의 딸</span>
+            <span style="font-weight: 500; font-size: 16px; color: #4A4642; letter-spacing: 1px;">정인경</span>
+          </div>
+        </div>
+        <div style="display: flex; justify-content: center; gap: 10px; margin-top: 30px;">
+          <a href="tel:01037937352" style="text-decoration: none; font-family: 'Gothic A1', sans-serif; font-weight: 400; font-size: 12px; letter-spacing: 1px; color: #8A847E; border: 1px solid #E4DFD9; border-radius: 999px; padding: 9px 20px;">신랑에게 연락하기</a>
+          <a href="tel:01027008379" style="text-decoration: none; font-family: 'Gothic A1', sans-serif; font-weight: 400; font-size: 12px; letter-spacing: 1px; color: #8A847E; border: 1px solid #E4DFD9; border-radius: 999px; padding: 9px 20px;">신부에게 연락하기</a>
+        </div>
+      </div>
+
+      <div style="height: 1px; background: #F0ECE8; margin: 0 26px;"></div>
+      <div style="padding: 56px 26px 58px;">
+        <div style="text-align: center; margin-bottom: 32px;">
+          <div style="font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 16px; letter-spacing: 1px; color: #C28A86;">Gallery</div>
+          <div style="font-family: 'Gothic A1', sans-serif; font-weight: 400; font-size: 13px; letter-spacing: 4px; color: #A39E9A; margin-top: 9px;">우리의 순간들</div>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;">
+          <div class="nice-ar23" style="width: 100%; border-radius: 10px; overflow: hidden;">
+            <x-import component-from-global-scope="image-slot" from="./image-slot.js" id="nice-g1" shape="rect" fit="cover" placeholder="사진" hint-size="100%,100%" style="width: 100%; height: 100%;"></x-import>
+          </div>
+          <div class="nice-ar23" style="width: 100%; border-radius: 10px; overflow: hidden;">
+            <x-import component-from-global-scope="image-slot" from="./image-slot.js" id="nice-g2" shape="rect" fit="cover" placeholder="사진" hint-size="100%,100%" style="width: 100%; height: 100%;"></x-import>
+          </div>
+          <div class="nice-ar23" style="width: 100%; border-radius: 10px; overflow: hidden;">
+            <x-import component-from-global-scope="image-slot" from="./image-slot.js" id="nice-g4" shape="rect" fit="cover" placeholder="사진" hint-size="100%,100%" style="width: 100%; height: 100%;"></x-import>
+          </div>
+          <div class="nice-ar23" style="width: 100%; border-radius: 10px; overflow: hidden;">
+            <x-import component-from-global-scope="image-slot" from="./image-slot.js" id="nice-g5" shape="rect" fit="cover" placeholder="사진" hint-size="100%,100%" style="width: 100%; height: 100%;"></x-import>
+          </div>
+        </div>
+        <div style="text-align: center; margin-top: 18px; font-family: 'Gothic A1', sans-serif; font-weight: 300; font-size: 12px; letter-spacing: 0.5px; color: #B0AAA4;">사진을 끌어다 놓으면 채워집니다</div>
+      </div>
+      <div style="height: 1px; background: #F0ECE8; margin: 0 26px;"></div>
+      <div style="padding: 56px 30px 58px;">
+        <div style="text-align: center; margin-bottom: 30px;">
+          <div style="font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 16px; letter-spacing: 1px; color: #C28A86;">The Day</div>
+          <div style="font-family: 'Gothic A1', sans-serif; font-weight: 400; font-size: 13px; letter-spacing: 4px; color: #A39E9A; margin-top: 9px;">2026년 10월 18일 일요일 오후 12시 10분</div>
+        </div>
+
+        <div style="font-family: 'Cormorant Garamond', serif; font-size: 19px; letter-spacing: 3px; color: #4A4642; text-align: center; margin-bottom: 18px;">OCTOBER 2026</div>
+        <div style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; font-family: 'Gothic A1', sans-serif;">
+          <div style="text-align: center; font-size: 12px; font-weight: 500; letter-spacing: 1px; color: #C28A86; padding-bottom: 8px;">S</div>
+          <div style="text-align: center; font-size: 12px; font-weight: 500; letter-spacing: 1px; color: #B0AAA4; padding-bottom: 8px;">M</div>
+          <div style="text-align: center; font-size: 12px; font-weight: 500; letter-spacing: 1px; color: #B0AAA4; padding-bottom: 8px;">T</div>
+          <div style="text-align: center; font-size: 12px; font-weight: 500; letter-spacing: 1px; color: #B0AAA4; padding-bottom: 8px;">W</div>
+          <div style="text-align: center; font-size: 12px; font-weight: 500; letter-spacing: 1px; color: #B0AAA4; padding-bottom: 8px;">T</div>
+          <div style="text-align: center; font-size: 12px; font-weight: 500; letter-spacing: 1px; color: #B0AAA4; padding-bottom: 8px;">F</div>
+          <div style="text-align: center; font-size: 12px; font-weight: 500; letter-spacing: 1px; color: #B0AAA4; padding-bottom: 8px;">S</div>
+        </div>
+        <sc-for list="{{ weeks }}" as="week" hint-placeholder-count="5">
+          <div style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px;">
+            <sc-for list="{{ week }}" as="cell" hint-placeholder-count="7">
+              <sc-if value="{{ cell.normal }}" hint-placeholder-val="{{ true }}">
+                <div style="height: 40px; display: flex; align-items: center; justify-content: center; font-family: 'Gothic A1', sans-serif; font-weight: 300; font-size: 14px; color: #6B6661;">{{ cell.label }}</div>
+              </sc-if>
+              <sc-if value="{{ cell.wedding }}" hint-placeholder-val="{{ false }}">
+                <div style="height: 40px; display: flex; align-items: center; justify-content: center;">
+                  <div style="width: 36px; height: 36px; border-radius: 50%; background: #C28A86; color: #fff; display: flex; align-items: center; justify-content: center; font-family: 'Gothic A1', sans-serif; font-weight: 500; font-size: 14px; box-shadow: 0 6px 14px -4px rgba(194,138,134,0.7);">{{ cell.label }}</div>
+                </div>
+              </sc-if>
+            </sc-for>
+          </div>
+        </sc-for>
+
+        <div style="display: flex; justify-content: center; gap: 8px; margin-top: 34px;">
+          <div style="flex: 1; max-width: 76px; text-align: center; background: #F7F3F0; border-radius: 14px; padding: 16px 0;">
+            <div style="font-family: 'Cormorant Garamond', serif; font-size: 27px; color: #4A4642; line-height: 1;">{{ dd.d }}</div>
+            <div style="font-family: 'Gothic A1', sans-serif; font-size: 10px; letter-spacing: 2px; color: #B0AAA4; margin-top: 7px;">DAYS</div>
+          </div>
+          <div style="flex: 1; max-width: 76px; text-align: center; background: #F7F3F0; border-radius: 14px; padding: 16px 0;">
+            <div style="font-family: 'Cormorant Garamond', serif; font-size: 27px; color: #4A4642; line-height: 1;">{{ dd.h }}</div>
+            <div style="font-family: 'Gothic A1', sans-serif; font-size: 10px; letter-spacing: 2px; color: #B0AAA4; margin-top: 7px;">HOUR</div>
+          </div>
+          <div style="flex: 1; max-width: 76px; text-align: center; background: #F7F3F0; border-radius: 14px; padding: 16px 0;">
+            <div style="font-family: 'Cormorant Garamond', serif; font-size: 27px; color: #4A4642; line-height: 1;">{{ dd.m }}</div>
+            <div style="font-family: 'Gothic A1', sans-serif; font-size: 10px; letter-spacing: 2px; color: #B0AAA4; margin-top: 7px;">MIN</div>
+          </div>
+          <div style="flex: 1; max-width: 76px; text-align: center; background: #F7F3F0; border-radius: 14px; padding: 16px 0;">
+            <div style="font-family: 'Cormorant Garamond', serif; font-size: 27px; color: #4A4642; line-height: 1;">{{ dd.s }}</div>
+            <div style="font-family: 'Gothic A1', sans-serif; font-size: 10px; letter-spacing: 2px; color: #B0AAA4; margin-top: 7px;">SEC</div>
+          </div>
+        </div>
+        <div style="text-align: center; margin-top: 22px; font-family: 'Gothic A1', sans-serif; font-weight: 300; font-size: 14px; letter-spacing: 0.5px; color: #6B6661;">원범, 인경의 결혼식이 <span style="color: #C28A86; font-weight: 500;">{{ dd.d }}</span>일 남았습니다</div>
+      </div>
+      <div style="height: 1px; background: #F0ECE8; margin: 0 26px;"></div>
+      <div style="padding: 56px 26px 58px;">
+        <div style="text-align: center; margin-bottom: 30px;">
+          <div style="font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 16px; letter-spacing: 1px; color: #C28A86;">Location</div>
+          <div style="font-family: 'Gothic A1', sans-serif; font-weight: 400; font-size: 13px; letter-spacing: 4px; color: #A39E9A; margin-top: 9px;">오시는 길</div>
+        </div>
+
+        <div style="text-align: center; margin-bottom: 22px;">
+          <div style="font-family: 'Gothic A1', sans-serif; font-weight: 500; font-size: 17px; letter-spacing: 0.5px; color: #4A4642;">세인트그레이스홀</div>
+          <div style="font-family: 'Gothic A1', sans-serif; font-weight: 300; font-size: 13px; color: #A39E9A; margin-top: 9px;">서울시 구로구 경인로 624</div>
+        </div>
+
+        <div style="width: 100%; height: 220px; border-radius: 16px; overflow: hidden; border: 1px solid #EDE8E3;">
+          <iframe src="https://maps.google.com/maps?q=세인트그레이스홀 서울 구로구 경인로 624&hl=ko&z=16&output=embed" width="100%" height="100%" style="border: 0; display: block;" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="라마다 서울 신도림 호텔 지도"></iframe>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px;">
+          <a href="https://map.kakao.com/?q=세인트그레이스홀 서울 구로구 경인로 624" target="_blank" rel="noopener" style="text-decoration: none; text-align: center; padding: 13px 0; border: 1px solid #E4DFD9; border-radius: 12px; font-family: 'Gothic A1', sans-serif; font-weight: 400; font-size: 13px; color: #6B6661;">카카오맵</a>
+          <a href="https://map.naver.com/p/search/세인트그레이스홀 서울 구로구 경인로 624" target="_blank" rel="noopener" style="text-decoration: none; text-align: center; padding: 13px 0; border: 1px solid #E4DFD9; border-radius: 12px; font-family: 'Gothic A1', sans-serif; font-weight: 400; font-size: 13px; color: #6B6661;">네이버지도</a>
+          <a href="https://tmap.life/" target="_blank" rel="noopener" style="text-decoration: none; text-align: center; padding: 13px 0; border: 1px solid #E4DFD9; border-radius: 12px; font-family: 'Gothic A1', sans-serif; font-weight: 400; font-size: 13px; color: #6B6661;">티맵</a>
+        </div>
+
+        <div style="margin-top: 30px; display: flex; flex-direction: column; gap: 18px;">
+          <div style="display: flex; gap: 14px;">
+            <div style="flex-shrink: 0; width: 52px; font-family: 'Gothic A1', sans-serif; font-weight: 500; font-size: 13px; letter-spacing: 1px; color: #C28A86;">지하철</div>
+            <div style="font-family: 'Gothic A1', sans-serif; font-weight: 300; font-size: 13.5px; line-height: 1.7; color: #6B6661;">1호선 구로역 하차 또는 1·2호선 신도림역<br>경인로변에 위치</div>
+          </div>
+          <div style="display: flex; gap: 14px;">
+            <div style="flex-shrink: 0; width: 52px; font-family: 'Gothic A1', sans-serif; font-weight: 500; font-size: 13px; letter-spacing: 1px; color: #C28A86;">버스</div>
+            <div style="font-family: 'Gothic A1', sans-serif; font-weight: 300; font-size: 13.5px; line-height: 1.7; color: #6B6661;">구로역 · 신도림역 정류장 하차<br>경인로 정류장 인근</div>
+          </div>
+          <div style="display: flex; gap: 14px;">
+            <div style="flex-shrink: 0; width: 52px; font-family: 'Gothic A1', sans-serif; font-weight: 500; font-size: 13px; letter-spacing: 1px; color: #C28A86;">자가용</div>
+            <div style="font-family: 'Gothic A1', sans-serif; font-weight: 300; font-size: 13.5px; line-height: 1.7; color: #6B6661;">건물 주차장 이용 · 1시간 30분 무료<br>초과 시 15분당 1,000원 추가</div>
+          </div>
+        </div>
+      </div>
+      <div style="height: 1px; background: #F0ECE8; margin: 0 26px;"></div>
+      <div style="padding: 56px 26px 58px;">
+        <div style="text-align: center; margin-bottom: 14px;">
+          <div style="font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 16px; letter-spacing: 1px; color: #C28A86;">With Heart</div>
+          <div style="font-family: 'Gothic A1', sans-serif; font-weight: 400; font-size: 13px; letter-spacing: 4px; color: #A39E9A; margin-top: 9px;">마음 전하실 곳</div>
+        </div>
+        <p style="font-family: 'Gothic A1', sans-serif; font-weight: 300; font-size: 13.5px; line-height: 1.9; color: #8A847E; text-align: center; margin: 0 0 28px;">참석이 어려우신 분들을 위해<br>계좌번호를 안내드립니다. 너른 마음으로<br>전해주시는 축하에 감사드립니다.</p>
+
+        <div style="display: flex; flex-direction: column; gap: 12px;">
+
+          <div style="border: 1px solid #EDE8E3; border-radius: 16px; overflow: hidden;">
+            <div onClick="{{ toggleGroom }}" style="display: flex; align-items: center; justify-content: space-between; padding: 18px 20px; cursor: pointer;">
+              <span style="font-family: 'Gothic A1', sans-serif; font-weight: 500; font-size: 14px; letter-spacing: 1px; color: #4A4642;">신랑측 계좌번호</span>
+              <sc-if value="{{ groomOpen }}" hint-placeholder-val="{{ false }}"><span style="font-size: 17px; color: #C28A86; line-height: 1;">－</span></sc-if>
+              <sc-if value="{{ groomClosed }}" hint-placeholder-val="{{ true }}"><span style="font-size: 17px; color: #B0AAA4; line-height: 1;">＋</span></sc-if>
+            </div>
+            <sc-if value="{{ groomOpen }}" hint-placeholder-val="{{ false }}">
+              <div style="padding: 0 20px 10px;">
+                <sc-for list="{{ groomAccounts }}" as="acc" hint-placeholder-count="3">
+                  <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 0; border-top: 1px solid #F2EEEA;">
+                    <div>
+                      <div style="font-family: 'Gothic A1', sans-serif; font-weight: 300; font-size: 12px; color: #A39E9A;">{{ acc.label }} · {{ acc.name }}</div>
+                      <div style="font-family: 'Gothic A1', sans-serif; font-weight: 400; font-size: 14px; color: #4A4642; margin-top: 3px;">{{ acc.bank }} {{ acc.num }}</div>
+                    </div>
+                    <button onClick="{{ acc.onCopy }}" style="flex-shrink: 0; border: 1px solid #E4DFD9; background: #fff; border-radius: 999px; padding: 8px 15px; font-family: 'Gothic A1', sans-serif; font-weight: 400; font-size: 12px; color: #8A847E; cursor: pointer;">복사</button>
+                  </div>
+                </sc-for>
+              </div>
+            </sc-if>
+          </div>
+
+          <div style="border: 1px solid #EDE8E3; border-radius: 16px; overflow: hidden;">
+            <div onClick="{{ toggleBride }}" style="display: flex; align-items: center; justify-content: space-between; padding: 18px 20px; cursor: pointer;">
+              <span style="font-family: 'Gothic A1', sans-serif; font-weight: 500; font-size: 14px; letter-spacing: 1px; color: #4A4642;">신부측 계좌번호</span>
+              <sc-if value="{{ brideOpen }}" hint-placeholder-val="{{ false }}"><span style="font-size: 17px; color: #C28A86; line-height: 1;">－</span></sc-if>
+              <sc-if value="{{ brideClosed }}" hint-placeholder-val="{{ true }}"><span style="font-size: 17px; color: #B0AAA4; line-height: 1;">＋</span></sc-if>
+            </div>
+            <sc-if value="{{ brideOpen }}" hint-placeholder-val="{{ false }}">
+              <div style="padding: 0 20px 10px;">
+                <sc-for list="{{ brideAccounts }}" as="acc" hint-placeholder-count="3">
+                  <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 0; border-top: 1px solid #F2EEEA;">
+                    <div>
+                      <div style="font-family: 'Gothic A1', sans-serif; font-weight: 300; font-size: 12px; color: #A39E9A;">{{ acc.label }} · {{ acc.name }}</div>
+                      <div style="font-family: 'Gothic A1', sans-serif; font-weight: 400; font-size: 14px; color: #4A4642; margin-top: 3px;">{{ acc.bank }} {{ acc.num }}</div>
+                    </div>
+                    <button onClick="{{ acc.onCopy }}" style="flex-shrink: 0; border: 1px solid #E4DFD9; background: #fff; border-radius: 999px; padding: 8px 15px; font-family: 'Gothic A1', sans-serif; font-weight: 400; font-size: 12px; color: #8A847E; cursor: pointer;">복사</button>
+                  </div>
+                </sc-for>
+              </div>
+            </sc-if>
+          </div>
+
+        </div>
+      </div>
+      <div style="height: 1px; background: #F0ECE8; margin: 0 26px;"></div>
+      <div style="padding: 56px 26px 60px;">
+        <div style="text-align: center; margin-bottom: 14px;">
+          <div style="font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 16px; letter-spacing: 1px; color: #C28A86;">R.S.V.P</div>
+          <div style="font-family: 'Gothic A1', sans-serif; font-weight: 400; font-size: 13px; letter-spacing: 4px; color: #A39E9A; margin-top: 9px;">참석 의사 전달</div>
+        </div>
+        <p style="font-family: 'Gothic A1', sans-serif; font-weight: 300; font-size: 13.5px; line-height: 1.9; color: #8A847E; text-align: center; margin: 0 0 30px;">참석 여부를 미리 알려주시면<br>더욱 정성껏 준비하겠습니다.</p>
+
+        <sc-if value="{{ rsvpPending }}" hint-placeholder-val="{{ true }}">
+          <div style="display: flex; flex-direction: column; gap: 22px;">
+            <div>
+              <div style="font-family: 'Gothic A1', sans-serif; font-weight: 400; font-size: 12px; letter-spacing: 1px; color: #A39E9A; margin-bottom: 10px;">어느 분의 하객이신가요?</div>
+              <div style="display: flex; gap: 8px;">
+                <div onClick="{{ setSideGroom }}" style="{{ styGroomSide }}">신랑측</div>
+                <div onClick="{{ setSideBride }}" style="{{ styBrideSide }}">신부측</div>
+              </div>
+            </div>
+            <div>
+              <div style="font-family: 'Gothic A1', sans-serif; font-weight: 400; font-size: 12px; letter-spacing: 1px; color: #A39E9A; margin-bottom: 10px;">참석 여부</div>
+              <div style="display: flex; gap: 8px;">
+                <div onClick="{{ setAttendYes }}" style="{{ styAttendYes }}">참석</div>
+                <div onClick="{{ setAttendNo }}" style="{{ styAttendNo }}">불참</div>
+              </div>
+            </div>
+            <div>
+              <div style="font-family: 'Gothic A1', sans-serif; font-weight: 400; font-size: 12px; letter-spacing: 1px; color: #A39E9A; margin-bottom: 10px;">성함</div>
+              <input value="{{ rName }}" onChange="{{ setName }}" placeholder="성함을 입력해 주세요" style="width: 100%; border: 1px solid #E4DFD9; border-radius: 12px; padding: 14px 16px; font-family: 'Gothic A1', sans-serif; font-weight: 300; font-size: 14px; color: #4A4642; outline: none; background: #fff;">
+            </div>
+            <div>
+              <div style="font-family: 'Gothic A1', sans-serif; font-weight: 400; font-size: 12px; letter-spacing: 1px; color: #A39E9A; margin-bottom: 10px;">동행 인원 (본인 포함)</div>
+              <div style="display: flex; align-items: center; justify-content: space-between; border: 1px solid #E4DFD9; border-radius: 12px; padding: 8px 10px;">
+                <div onClick="{{ decCount }}" style="width: 40px; height: 40px; border-radius: 10px; background: #F7F3F0; display: flex; align-items: center; justify-content: center; font-size: 20px; color: #8A847E; cursor: pointer; user-select: none;">−</div>
+                <div style="font-family: 'Gothic A1', sans-serif; font-weight: 400; font-size: 15px; color: #4A4642;">{{ rCount }}명</div>
+                <div onClick="{{ incCount }}" style="width: 40px; height: 40px; border-radius: 10px; background: #F7F3F0; display: flex; align-items: center; justify-content: center; font-size: 20px; color: #8A847E; cursor: pointer; user-select: none;">+</div>
+              </div>
+            </div>
+            <div>
+              <div style="font-family: 'Gothic A1', sans-serif; font-weight: 400; font-size: 12px; letter-spacing: 1px; color: #A39E9A; margin-bottom: 10px;">식사 여부</div>
+              <div style="display: flex; gap: 8px;">
+                <div onClick="{{ setMealYes }}" style="{{ styMealYes }}">식사 예정</div>
+                <div onClick="{{ setMealNo }}" style="{{ styMealNo }}">식사 안함</div>
+              </div>
+            </div>
+            <div onClick="{{ submitRsvp }}" style="margin-top: 6px; text-align: center; background: #4A4642; color: #fff; border-radius: 14px; padding: 16px 0; font-family: 'Gothic A1', sans-serif; font-weight: 500; font-size: 15px; letter-spacing: 1px; cursor: pointer;">참석 의사 전달하기</div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ rsvpSubmitted }}" hint-placeholder-val="{{ false }}">
+          <div style="text-align: center; padding: 14px 0; animation: nice-fade 0.6s ease both;">
+            <div style="width: 56px; height: 56px; border-radius: 50%; background: #F6EEEC; color: #C28A86; display: flex; align-items: center; justify-content: center; margin: 0 auto 18px; font-family: 'Cormorant Garamond', serif; font-size: 28px;">✓</div>
+            <div style="font-family: 'Gothic A1', sans-serif; font-weight: 500; font-size: 16px; color: #4A4642;">참석 의사가 전달되었습니다</div>
+            <div style="font-family: 'Gothic A1', sans-serif; font-weight: 300; font-size: 14px; color: #8A847E; margin-top: 14px; line-height: 1.85;">{{ rSide }} · {{ rName }}님 · {{ rAttend }}<br>{{ rCount }}명 · 식사 {{ rMeal }}</div>
+            <div onClick="{{ resetRsvp }}" style="display: inline-block; margin-top: 22px; font-family: 'Gothic A1', sans-serif; font-weight: 400; font-size: 13px; color: #B0AAA4; text-decoration: underline; cursor: pointer;">다시 작성하기</div>
+          </div>
+        </sc-if>
+      </div>
+      <div style="height: 1px; background: #F0ECE8; margin: 0 26px;"></div>
+      <div style="padding: 56px 26px 58px;">
+        <div style="text-align: center; margin-bottom: 14px;">
+          <div style="font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 16px; letter-spacing: 1px; color: #C28A86;">Guestbook</div>
+          <div style="font-family: 'Gothic A1', sans-serif; font-weight: 400; font-size: 13px; letter-spacing: 4px; color: #A39E9A; margin-top: 9px;">축하 메시지</div>
+        </div>
+        <p style="font-family: 'Gothic A1', sans-serif; font-weight: 300; font-size: 13.5px; line-height: 1.9; color: #8A847E; text-align: center; margin: 0 0 26px;">두 사람에게 따뜻한 한마디를<br>남겨주세요.</p>
+
+        <div style="display: flex; flex-direction: column; gap: 10px;">
+          <input value="{{ gbName }}" onChange="{{ setGbName }}" placeholder="이름" style="width: 100%; border: 1px solid #E4DFD9; border-radius: 12px; padding: 13px 16px; font-family: 'Gothic A1', sans-serif; font-weight: 300; font-size: 14px; color: #4A4642; outline: none; background: #fff;">
+          <textarea value="{{ gbMsg }}" onChange="{{ setGbMsg }}" placeholder="축하 메시지를 남겨주세요" rows="3" style="width: 100%; border: 1px solid #E4DFD9; border-radius: 12px; padding: 13px 16px; font-family: 'Gothic A1', sans-serif; font-weight: 300; font-size: 14px; line-height: 1.7; color: #4A4642; outline: none; background: #fff; resize: none;"></textarea>
+          <div onClick="{{ submitMsg }}" style="text-align: center; background: #4A4642; color: #fff; border-radius: 12px; padding: 14px 0; font-family: 'Gothic A1', sans-serif; font-weight: 500; font-size: 14px; letter-spacing: 1px; cursor: pointer;">메시지 남기기</div>
+        </div>
+
+        <div style="text-align: center; margin-top: 14px;">
+          <sc-if value="{{ gbLive }}" hint-placeholder-val="{{ false }}">
+            <span style="display: inline-flex; align-items: center; gap: 7px; font-family: 'Gothic A1', sans-serif; font-weight: 300; font-size: 12px; color: #9A948E;"><span style="width: 6px; height: 6px; border-radius: 50%; background: #5BAE7A; display: inline-block;"></span>실시간으로 모든 하객과 공유됩니다</span>
+          </sc-if>
+          <sc-if value="{{ gbWaiting }}" hint-placeholder-val="{{ true }}">
+            <span style="font-family: 'Gothic A1', sans-serif; font-weight: 300; font-size: 12px; color: #B0AAA4;">미리보기 모드 · Firebase 키 입력 시 실시간 공유</span>
+          </sc-if>
+        </div>
+
+        <div style="margin-top: 26px; display: flex; flex-direction: column; gap: 10px;">
+          <sc-if value="{{ gbEmpty }}" hint-placeholder-val="{{ true }}">
+            <div style="text-align: center; padding: 24px 0; font-family: 'Gothic A1', sans-serif; font-weight: 300; font-size: 13.5px; line-height: 1.8; color: #B0AAA4;">아직 남겨진 메시지가 없어요.<br>첫 번째 축하를 남겨주세요.</div>
+          </sc-if>
+          <sc-for list="{{ messages }}" as="msg" hint-placeholder-count="0">
+            <div style="background: #FAF7F4; border: 1px solid #F1EBE6; border-radius: 14px; padding: 16px 18px;">
+              <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 10px;">
+                <span style="font-family: 'Gothic A1', sans-serif; font-weight: 500; font-size: 14px; color: #4A4642;">{{ msg.name }}</span>
+                <span style="font-family: 'Gothic A1', sans-serif; font-weight: 300; font-size: 11px; color: #B0AAA4; white-space: nowrap;">{{ msg.dateText }}</span>
+              </div>
+              <p style="font-family: 'Gothic A1', sans-serif; font-weight: 300; font-size: 14px; line-height: 1.75; color: #6B6661; margin: 8px 0 0; white-space: pre-wrap; text-wrap: pretty;">{{ msg.message }}</p>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+
+      <div style="height: 1px; background: #F0ECE8; margin: 0 26px;"></div>
+      <div style="padding: 60px 26px 56px; text-align: center;">
+        <div style="font-family: 'Parisienne', cursive; font-size: 32px; color: #C28A86; line-height: 1;">Thank You</div>
+        <p style="font-family: 'Gothic A1', sans-serif; font-weight: 300; font-size: 14px; line-height: 1.95; color: #8A847E; margin: 20px 0 26px;">귀한 걸음으로 축복해 주시는<br>모든 분들께 진심으로 감사드립니다.</p>
+        <div style="font-family: 'Gothic A1', sans-serif; font-weight: 300; font-size: 15px; letter-spacing: 2px; color: #5C5854;">장원범 <span style="color: #C28A86;">&middot;</span> 정인경</div>
+        <div onClick="{{ copyLink }}" style="display: inline-flex; align-items: center; gap: 8px; margin-top: 30px; border: 1px solid #E4DFD9; border-radius: 999px; padding: 13px 26px; font-family: 'Gothic A1', sans-serif; font-weight: 400; font-size: 13px; letter-spacing: 1px; color: #6B6661; cursor: pointer;">청첩장 링크 복사하기</div>
+      </div>
+
+    </div>
+
+    <div style="text-align: center; margin-top: 26px; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 13px; letter-spacing: 1px; color: #B0AAA4;">Wonbeom &amp; Inkyung</div>
+  </div>
+
+  <!-- TOAST -->
+  <sc-if value="{{ showToast }}" hint-placeholder-val="{{ false }}">
+    <div style="position: fixed; left: 50%; bottom: 40px; transform: translateX(-50%); background: #4A4642; color: #fff; font-family: 'Gothic A1', sans-serif; font-weight: 300; font-size: 13px; letter-spacing: 0.5px; padding: 12px 22px; border-radius: 999px; box-shadow: 0 12px 30px -10px rgba(0,0,0,0.4); animation: nice-toast 1.8s ease both; z-index: 50;">복사되었습니다</div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = {
+    now: Date.now(),
+    copied: null,
+    openAcc: null,
+    rsvp: { side: '신랑측', name: '', count: 1, meal: '예정', attend: '참석' },
+    submitted: false,
+    messages: [],
+    gbName: '',
+    gbMsg: '',
+    gbMode: 'loading',
+  };
+
+  // ▼▼▼ 실시간 방명록 Firebase 설정 — 콘솔에서 발급받은 값을 여기에 붙여넣으세요 ▼▼▼
+  firebaseConfig = {
+    apiKey: '',
+    authDomain: '',
+    projectId: '',
+    appId: '',
+  };
+  // ▲▲▲ apiKey + projectId 가 채워지면 자동으로 실시간 모드로 전환됩니다 ▲▲▲
+
+  componentDidMount() {
+    this.timer = setInterval(() => this.setState({ now: Date.now() }), 1000);
+    try {
+      const saved = JSON.parse(localStorage.getItem('nice_rsvp_v1') || 'null');
+      if (saved && saved.rsvp) this.setState({ rsvp: saved.rsvp, submitted: true });
+    } catch (e) {}
+    this.initBackend();
+  }
+  componentWillUnmount() {
+    clearInterval(this.timer);
+    clearTimeout(this._ct);
+    if (this.unsub) this.unsub();
+  }
+
+  async initBackend() {
+    const cfg = this.firebaseConfig;
+    if (!(cfg && cfg.apiKey && cfg.projectId)) {
+      this.setState({ gbMode: 'local' });
+      this.loadLocalMessages();
+      return;
+    }
+    let tries = 0;
+    while ((!window.firebase || !window.firebase.firestore) && tries < 120) {
+      await new Promise((r) => setTimeout(r, 50));
+      tries++;
+    }
+    if (!window.firebase || !window.firebase.firestore) {
+      this.setState({ gbMode: 'local' });
+      this.loadLocalMessages();
+      return;
+    }
+    try {
+      if (!window.firebase.apps.length) window.firebase.initializeApp(cfg);
+      this.db = window.firebase.firestore();
+      this.unsub = this.db.collection('guestbook').orderBy('createdAt', 'desc').limit(200)
+        .onSnapshot((snap) => {
+          const msgs = snap.docs.map((d) => {
+            const v = d.data();
+            return { id: d.id, name: v.name || '', message: v.message || '', ts: (v.createdAt && v.createdAt.toDate) ? v.createdAt.toDate().getTime() : Date.now() };
+          });
+          this.setState({ messages: msgs, gbMode: 'live' });
+        }, () => { this.setState({ gbMode: 'local' }); this.loadLocalMessages(); });
+    } catch (e) {
+      this.setState({ gbMode: 'local' });
+      this.loadLocalMessages();
+    }
+  }
+
+  loadLocalMessages() {
+    try {
+      const arr = JSON.parse(localStorage.getItem('nice_guestbook') || '[]');
+      this.setState({ messages: arr });
+    } catch (e) {}
+  }
+
+  submitMsg() {
+    const name = (this.state.gbName || '').trim();
+    const message = (this.state.gbMsg || '').trim();
+    if (!name || !message) return;
+    if (this.state.gbMode === 'live' && this.db && window.firebase) {
+      this.db.collection('guestbook').add({ name, message, createdAt: window.firebase.firestore.FieldValue.serverTimestamp() })
+        .then(() => this.setState({ gbName: '', gbMsg: '' }))
+        .catch(() => {});
+    } else {
+      const arr = [{ id: 'l' + Date.now(), name, message, ts: Date.now() }, ...(this.state.messages || [])];
+      try { localStorage.setItem('nice_guestbook', JSON.stringify(arr)); } catch (e) {}
+      this.setState({ messages: arr, gbName: '', gbMsg: '' });
+    }
+  }
+
+  copy(text, key) {
+    try { navigator.clipboard.writeText(text); } catch (e) {}
+    this.setState({ copied: key });
+    clearTimeout(this._ct);
+    this._ct = setTimeout(() => this.setState({ copied: null }), 1800);
+  }
+
+  buildWeeks() {
+    const first = new Date(2026, 9, 1).getDay(); // Oct 1 2026
+    const total = 31;
+    const cells = [];
+    for (let i = 0; i < first; i++) cells.push({ label: '', wedding: false, normal: true });
+    for (let d = 1; d <= total; d++) {
+      const wedding = d === 18;
+      cells.push({ label: String(d), wedding, normal: !wedding });
+    }
+    while (cells.length % 7 !== 0) cells.push({ label: '', wedding: false, normal: true });
+    const weeks = [];
+    for (let i = 0; i < cells.length; i += 7) weeks.push(cells.slice(i, i + 7));
+    return weeks;
+  }
+
+  renderVals() {
+    const target = new Date(2026, 9, 18, 12, 10, 0).getTime();
+    let ms = Math.max(0, target - this.state.now);
+    const d = Math.floor(ms / 86400000);
+    const h = Math.floor(ms / 3600000) % 24;
+    const m = Math.floor(ms / 60000) % 60;
+    const s = Math.floor(ms / 1000) % 60;
+    const pad = (n) => String(n).padStart(2, '0');
+    const dd = { d, h: pad(h), m: pad(m), s: pad(s) };
+
+    const fmt = (ts) => { const t = new Date(ts || Date.now()); return t.getFullYear() + '. ' + pad(t.getMonth() + 1) + '. ' + pad(t.getDate()) + ' · ' + pad(t.getHours()) + ':' + pad(t.getMinutes()); };
+    const messages = (this.state.messages || []).map((m) => ({ id: m.id, name: m.name, message: m.message, dateText: fmt(m.ts) }));
+
+    const mk = (label, bank, num, name, key) => ({
+      label, bank, num, name, key,
+      copied: this.state.copied === key,
+      onCopy: () => this.copy(num.replace(/\s/g, ''), key),
+    });
+    const groomAccounts = [
+      mk('신랑', '신한은행', '110 123 456789', '장원범', 'g1'),
+      mk('아버지', '국민은행', '012 25 0123 456', '장광용', 'g2'),
+      mk('어머니', '우리은행', '1002 345 678901', '하지숙', 'g3'),
+    ];
+    const brideAccounts = [
+      mk('신부', '카카오뱅크', '3333 01 2345678', '정인경', 'b1'),
+      mk('아버지', '하나은행', '123 910123 45607', '정지호', 'b2'),
+      mk('어머니', '농협은행', '302 1234 5678 91', '김미영', 'b3'),
+    ];
+
+    const r = this.state.rsvp;
+    const setR = (patch) => this.setState({ rsvp: { ...this.state.rsvp, ...patch } });
+    const seg = (active) => 'flex:1; text-align:center; padding:13px 0; border-radius:12px; font-family:\'Gothic A1\',sans-serif; font-size:14px; letter-spacing:1px; cursor:pointer; transition:all .2s ease; ' +
+      (active
+        ? 'font-weight:500; background:#4A4642; color:#fff; border:1px solid #4A4642;'
+        : 'font-weight:300; background:#fff; color:#9A948E; border:1px solid #E4DFD9;');
+
+    return {
+      dd,
+      weeks: this.buildWeeks(),
+      showToast: !!this.state.copied,
+      messages,
+      gbName: this.state.gbName,
+      gbMsg: this.state.gbMsg,
+      setGbName: (e) => this.setState({ gbName: e.target.value }),
+      setGbMsg: (e) => this.setState({ gbMsg: e.target.value }),
+      submitMsg: () => this.submitMsg(),
+      gbHasMsgs: messages.length > 0,
+      gbEmpty: messages.length === 0,
+      gbCount: messages.length,
+      gbLive: this.state.gbMode === 'live',
+      gbWaiting: this.state.gbMode !== 'live',
+      groomAccounts,
+      brideAccounts,
+      groomOpen: this.state.openAcc === 'g',
+      brideOpen: this.state.openAcc === 'b',
+      groomClosed: this.state.openAcc !== 'g',
+      brideClosed: this.state.openAcc !== 'b',
+      rsvpPending: !this.state.submitted,
+      copyLink: () => this.copy(location.href, 'link'),
+      toggleGroom: () => this.setState({ openAcc: this.state.openAcc === 'g' ? null : 'g' }),
+      toggleBride: () => this.setState({ openAcc: this.state.openAcc === 'b' ? null : 'b' }),
+
+      rSide: r.side, rName: r.name, rCount: r.count, rMeal: r.meal, rAttend: r.attend,
+      styGroomSide: seg(r.side === '신랑측'), styBrideSide: seg(r.side === '신부측'),
+      styAttendYes: seg(r.attend === '참석'), styAttendNo: seg(r.attend === '불참'),
+      styMealYes: seg(r.meal === '예정'), styMealNo: seg(r.meal === '안함'),
+      setSideGroom: () => setR({ side: '신랑측' }),
+      setSideBride: () => setR({ side: '신부측' }),
+      setName: (e) => setR({ name: e.target.value }),
+      incCount: () => setR({ count: Math.min(20, r.count + 1) }),
+      decCount: () => setR({ count: Math.max(1, r.count - 1) }),
+      setMealYes: () => setR({ meal: '예정' }),
+      setMealNo: () => setR({ meal: '안함' }),
+      setAttendYes: () => setR({ attend: '참석' }),
+      setAttendNo: () => setR({ attend: '불참' }),
+      canSubmit: r.name.trim().length > 0,
+      rsvpSubmitted: this.state.submitted,
+      submitRsvp: () => {
+        const rv = this.state.rsvp;
+        if (!rv.name.trim()) return;
+        try { localStorage.setItem('nice_rsvp_v1', JSON.stringify({ rsvp: rv })); } catch (e) {}
+        if (this.state.gbMode === 'live' && this.db && window.firebase) {
+          this.db.collection('rsvp').add({
+            side: rv.side, name: rv.name, count: rv.count, meal: rv.meal, attend: rv.attend,
+            createdAt: window.firebase.firestore.FieldValue.serverTimestamp(),
+          }).catch(() => {});
+        }
+        this.setState({ submitted: true });
+      },
+      resetRsvp: () => {
+        try { localStorage.removeItem('nice_rsvp_v1'); } catch (e) {}
+        this.setState({ submitted: false });
+      },
+    };
+  }
+}
+</script>
+</body>
+</html>
